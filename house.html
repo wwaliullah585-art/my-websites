@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My House Project</title>
+
+<style>
+    body {
+        background: skyblue;
+        text-align: center;
+        font-family: Arial;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    /* House Body */
+    .house {
+        width: 300px;
+        height: 220px;
+        background: #f2c94c;
+        margin: 80px auto 0;
+        position: relative;
+        border: 4px solid #333;
+    }
+
+    /* Roof */
+    .roof {
+        width: 0;
+        height: 0;
+        border-left: 170px solid transparent;
+        border-right: 170px solid transparent;
+        border-bottom: 120px solid brown;
+        margin: auto;
+        position: relative;
+        top: 80px;
+    }
+
+    /* Windows */
+    .window {
+        width: 60px;
+        height: 60px;
+        background: #444;
+        position: absolute;
+        top: 40px;
+        border: 3px solid #000;
+        transition: 0.3s;
+    }
+
+    .window.left {
+        left: 30px;
+    }
+
+    .window.right {
+        right: 30px;
+    }
+
+    .light-on {
+        background: yellow;
+        box-shadow: 0 0 20px yellow;
+    }
+
+    /* Door */
+    .door {
+        width: 70px;
+        height: 110px;
+        background: brown;
+        position: absolute;
+        bottom: 0;
+        left: 115px;
+        transition: 0.3s;
+    }
+
+    .door-open {
+        transform: rotateY(60deg);
+        transform-origin: left;
+        background: #5c3b1e;
+    }
+
+    /* Buttons */
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+        border: none;
+    }
+
+    .on {
+        background: green;
+        color: white;
+    }
+
+    .off {
+        background: red;
+        color: white;
+    }
+
+    .door-btn {
+        background: blue;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🏠 My Smart House</h1>
+
+<div class="roof"></div>
+
+<div class="house">
+    <div id="window1" class="window left"></div>
+    <div id="window2" class="window right"></div>
+    <div id="door" class="door"></div>
+</div>
+
+<br>
+
+<button class="on" onclick="lightOn()">Lights ON</button>
+<button class="off" onclick="lightOff()">Lights OFF</button>
+<button class="door-btn" onclick="toggleDoor()">Open / Close Door</button>
+
+<script>
+    function lightOn() {
+        document.getElementById("window1").classList.add("light-on");
+        document.getElementById("window2").classList.add("light-on");
+    }
+
+    function lightOff() {
+        document.getElementById("window1").classList.remove("light-on");
+        document.getElementById("window2").classList.remove("light-on");
+    }
+
+    function toggleDoor() {
+        document.getElementById("door").classList.toggle("door-open");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Light Bulb ON OFF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin-top: 50px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        /* Bulb Style */
+        .bulb {
+            width: 120px;
+            height: 120px;
+            background-color: #555;
+            border-radius: 50%;
+            margin: 20px auto;
+            transition: 0.3s;
+        }
+
+        .on {
+            background-color: yellow;
+            box-shadow: 0 0 30px yellow;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .on-btn {
+            background-color: green;
+            color: white;
+        }
+
+        .off-btn {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💡 Light Bulb ON / OFF</h1>
+
+    <div id="bulb" class="bulb"></div>
+
+    <button class="on-btn" onclick="turnOn()">ON</button>
+    <button class="off-btn" onclick="turnOff()">OFF</button>
+
+    <script>
+        function turnOn() {
+            document.getElementById("bulb").classList.add("on");
+        }
+
+        function turnOff() {
+            document.getElementById("bulb").classList.remove("on");
+        }
+    </script>
+
+</body>
+</html>
